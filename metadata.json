@@ -1,0 +1,6 @@
+{
+  "name": "RupeeFlow Pro",
+  "description": "Android-ready daily and yearly expense manager with bank accounts, credit card statements, loan interest simulator, and multilingual voice ledger.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

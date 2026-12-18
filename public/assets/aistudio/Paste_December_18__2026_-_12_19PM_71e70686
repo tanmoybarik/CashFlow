@@ -1,0 +1,1147 @@
+```html
+<!-- ... existing code ... -->
+        <nav class="flex md:flex-col overflow-x-auto md:overflow-x-visible md:py-4 flex-1 no-scrollbar">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn tab-active flex items-center gap-3 px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 whitespace-nowrap transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                <span>Dashboard</span>
+            </button>
+            <button onclick="switchTab('ledger')" id="nav-ledger" class="nav-btn flex items-center gap-3 px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 whitespace-nowrap transition-colors">
+                <i class="fa-solid fa-list-check w-5 text-center"></i>
+                <span>Daily Ledger</span>
+            </button>
+            <button onclick="switchTab('accounts')" id="nav-accounts" class="nav-btn flex items-center gap-3 px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 whitespace-nowrap transition-colors">
+                <i class="fa-solid fa-building-columns w-5 text-center"></i>
+                <span>Bank Accounts</span>
+            </button>
+            <button onclick="switchTab('creditcards')" id="nav-creditcards" class="nav-btn flex items-center gap-3 px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 whitespace-nowrap transition-colors">
+                <i class="fa-solid fa-credit-card w-5 text-center"></i>
+                <span>Credit Cards</span>
+            </button>
+            <button onclick="switchTab('loans')" id="nav-loans" class="nav-btn flex items-center gap-3 px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 whitespace-nowrap transition-colors">
+                <i class="fa-solid fa-hand-holding-dollar w-5 text-center"></i>
+                <span>Loans & Interest</span>
+            </button>
+<!-- ... existing code ... -->
+                <!-- Summary KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+                    <!-- Total Income -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+<!-- ... existing code ... -->
+                    <!-- Total Bank Balance -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-slate-500">Total Bank Balance</span>
+                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-wallet"></i></span>
+                        </div>
+                        <p id="kpi-balance" class="text-2xl font-bold text-slate-900">₹0</p>
+                        <p id="kpi-accounts-count" class="text-[11px] text-blue-600 mt-1 font-medium">Across all accounts</p>
+                    </div>
+
+                    <!-- Credit Card Due / Utilization -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer" onclick="switchTab('creditcards')">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-medium text-slate-500">Credit Card Due</span>
+                            <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-credit-card"></i></span>
+                        </div>
+                        <p id="kpi-cc-due" class="text-2xl font-bold text-slate-900">₹0</p>
+                        <p id="kpi-cc-util" class="text-[11px] text-purple-600 mt-1 font-medium">Utilization: 0%</p>
+                    </div>
+
+                    <!-- Savings Rate % -->
+                    <div class="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl p-4 text-white shadow-sm hover:shadow-md transition-shadow sm:col-span-2 lg:col-span-1">
+<!-- ... existing code ... -->
+                    <select id="ledger-type-filter" onchange="renderLedgerTable()" class="text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 text-slate-700">
+                        <option value="all">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                        <option value="savings">Saving</option>
+                        <option value="reward">Reward / Cashback</option>
+                        <option value="cc_payment">CC Bill Payment</option>
+                    </select>
+                    <select id="ledger-category-filter" onchange="renderLedgerTable()" class="text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 text-slate-700">
+                        <option value="all">All Categories</option>
+                        <option value="Groceries">Groceries</option>
+                        <option value="Dining">Dining</option>
+                        <option value="Utilities & Bills">Utilities & Bills</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Loan EMI">Loan EMI</option>
+                        <option value="Credit Card Bill">Credit Card Bill</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Bonus / Cashback">Bonus / Cashback</option>
+                        <option value="FD / RD / Mutual Fund">FD / RD / Mutual Fund</option>
+                        <option value="Other">Other</option>
+                    </select>
+<!-- ... existing code ... -->
+                <!-- Accounts Cards Grid -->
+                <div id="accounts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- ================= 3.5. CREDIT CARDS VIEW ================= -->
+            <section id="view-creditcards" class="hidden space-y-6 animate-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Credit Cards & Statements</h3>
+                        <p class="text-sm text-slate-500">Track card limits, utilization, billed/unbilled expenses, and pay bills</p>
+                    </div>
+                    <button onclick="openModal('cc-modal')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-plus"></i> Add Credit Card
+                    </button>
+                </div>
+
+                <!-- Credit Cards Summary Grid -->
+                <div id="cc-reminder-banner" class="hidden rounded-2xl p-4 border shadow-sm"></div>
+                <div id="credit-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+                <!-- Chat Messages Area -->
+                <div id="main-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50"></div>
+
+                <!-- Voice & Chat Controls -->
+                <div class="p-3 bg-white border-t border-slate-100 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-slate-500 font-medium">Voice:</span>
+                            <button type="button" id="voice-lang-en" onclick="setVoiceLang('en-IN')" class="px-2.5 py-1 rounded-full font-semibold bg-blue-600 text-white transition-colors">en-IN</button>
+                            <button type="button" id="voice-lang-bn" onclick="setVoiceLang('bn-IN')" class="px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">bn-IN</button>
+                            <label class="inline-flex items-center gap-1 text-slate-600 ml-1 cursor-pointer select-none">
+                                <input type="checkbox" id="voice-auto-send" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                                <span>Auto-send</span>
+                            </label>
+                            <span id="voice-status-text" class="hidden text-rose-600 font-semibold animate-pulse ml-1"><i class="fa-solid fa-circle text-[8px] mr-1"></i>Listening...</span>
+                        </div>
+                        <button type="button" id="tts-toggle-btn" onclick="toggleTTS()" class="px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors flex items-center gap-1.5" title="Read assistant replies aloud">
+                            <i class="fa-solid fa-volume-xmark"></i> <span>Read Aloud: Off</span>
+                        </button>
+                    </div>
+                    <form onsubmit="handleChatSubmit(event, 'main')" class="flex items-center gap-2">
+                        <input type="text" id="main-chat-input" placeholder="Type or speak in English, বাংলা, or Banglish..." class="flex-1 text-sm border border-slate-200 rounded-xl px-3.5 py-2.5 bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <button type="button" id="main-mic-btn" onclick="toggleVoiceInput('main')" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-all flex-shrink-0" title="Voice Input">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-1.5 flex-shrink-0">
+                            <i class="fa-solid fa-paper-plane"></i> <span class="hidden sm:inline">Send</span>
+                        </button>
+                    </form>
+                    <p id="voice-interim-preview" class="hidden text-xs text-blue-700 bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1 italic"></p>
+                    <p id="voice-unsupported-notice" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                        <i class="fa-solid fa-circle-info mr-1"></i><span id="voice-fallback-msg">Voice input is not supported in this browser. Please use Chrome, Edge, or Safari, or type your message.</span>
+                    </p>
+                </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+                                <button id="stmt-tab-billed" onclick="switchStatementTab('billed')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition-colors">Current Statement (Billed)</button>
+                                <button id="stmt-tab-unbilled" onclick="switchStatementTab('unbilled')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">Unbilled Transactions</button>
+                            </div>
+                            <button onclick="printCardStatement()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-print"></i> Download / Print
+                            </button>
+                            <button onclick="openPayBillModal(selectedStatementCardId)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-money-bill-transfer"></i> Pay Bill
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 p-5 border-b border-slate-100 bg-white">
+                        <div class="bg-slate-50 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-500">Total Statement Due</p>
+                            <p id="stmt-total-due" class="text-xl font-bold text-slate-900">₹0</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-500">Minimum Amount Due (5%)</p>
+                            <p id="stmt-min-due" class="text-xl font-bold text-amber-600">₹0</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-500">Unbilled Balance</p>
+                            <p id="stmt-unbilled-total" class="text-xl font-bold text-blue-600">₹0</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3">
+                            <p class="text-[11px] text-slate-500">Payment Status</p>
+                            <p id="stmt-status-badge" class="mt-1"></p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <tr>
+                                    <th class="px-5 py-3">Date</th>
+                                    <th class="px-5 py-3">Category</th>
+                                    <th class="px-5 py-3">Description / Note</th>
+                                    <th class="px-5 py-3 text-right">Amount (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stmt-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 4. LOANS & INTEREST TRACKER ================= -->
+<!-- ... existing code ... -->
+                    <!-- Quick Suggestion Chips -->
+                    <div class="px-4 py-2 bg-slate-50 border-t border-slate-100 flex gap-2 overflow-x-auto no-scrollbar">
+                        <button onclick="sendQuickChat('Spent 1200 on dining using HDFC credit card')" class="text-xs bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                            "Spent 1200 on dining using HDFC credit card"
+                        </button>
+                        <button onclick="sendQuickChat('ক্রেডিট কার্ডে ৫০০ টাকা খরচ হয়েছে')" class="text-xs bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                            "ক্রেডিট কার্ডে ৫০০ টাকা খরচ হয়েছে"
+                        </button>
+                        <button onclick="sendQuickChat('What is my credit card bill?')" class="text-xs bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                            "What is my credit card bill?"
+                        </button>
+                        <button onclick="sendQuickChat('ক্রেডিট কার্ডের বিল কত?')" class="text-xs bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                            "ক্রেডিট কার্ডের বিল কত?"
+                        </button>
+                        <button onclick="sendQuickChat('Spent 450 on groceries from SBI')" class="text-xs bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                            "Spent 450 on groceries from SBI"
+                        </button>
+<!-- ... existing code ... -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                        <select id="tx-category" required class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option value="Groceries">Groceries</option>
+                            <option value="Dining">Dining</option>
+                            <option value="Utilities & Bills">Utilities & Bills</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Loan EMI">Loan EMI</option>
+                            <option value="Credit Card Bill">Credit Card Bill</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Bonus / Cashback">Bonus / Cashback</option>
+                            <option value="FD / RD / Mutual Fund">FD / RD / Mutual Fund</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Payment Method (Bank Account / Credit Card)</label>
+                    <select id="tx-account" required class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none"></select>
+                </div>
+<!-- ... existing code ... -->
+    <!-- 6. Reset Confirmation Modal -->
+    <div id="reset-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-6 text-center space-y-4 animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-slate-900 text-lg">Reset all data?</h3>
+                <p class="text-sm text-slate-500 mt-1">This will clear your current entries and restore the default sample data.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeModal('reset-confirm-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium">Cancel</button>
+                <button onclick="resetToSampleData()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <div id="floating-chat-panel" class="hidden fixed bottom-20 right-4 w-[calc(100vw-2rem)] max-w-sm h-[460px] bg-white rounded-2xl shadow-2xl border border-slate-200 z-40 flex flex-col overflow-hidden">
+        <div class="p-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-robot"></i>
+                <span class="font-bold text-sm">Smart Finance Chat</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleTTS()" id="float-tts-btn" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs" title="Toggle Read Aloud">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+                <button onclick="toggleFloatingChat()" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div id="floating-chat-messages" class="flex-1 p-3 overflow-y-auto space-y-2.5 bg-slate-50"></div>
+        <div class="p-2.5 bg-white border-t border-slate-100 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+                <div class="flex items-center gap-1">
+                    <button type="button" id="float-voice-lang-en" onclick="setVoiceLang('en-IN')" class="px-2 py-0.5 rounded-full font-semibold bg-blue-600 text-white">en-IN</button>
+                    <button type="button" id="float-voice-lang-bn" onclick="setVoiceLang('bn-IN')" class="px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-600">bn-IN</button>
+                    <label class="inline-flex items-center gap-1 text-slate-600 ml-1 cursor-pointer select-none">
+                        <input type="checkbox" id="float-voice-auto-send" checked class="rounded border-slate-300 text-blue-600">
+                        <span>Auto</span>
+                    </label>
+                </div>
+                <span id="float-voice-status" class="hidden text-rose-600 font-semibold animate-pulse">Listening...</span>
+            </div>
+            <form onsubmit="handleChatSubmit(event, 'floating')" class="flex items-center gap-1.5">
+                <input type="text" id="floating-chat-input" placeholder="Ask or log expense..." class="flex-1 text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
+                <button type="button" id="floating-mic-btn" onclick="toggleVoiceInput('floating')" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0" title="Voice Input">
+                    <i class="fa-solid fa-microphone text-xs"></i>
+                </button>
+                <button type="submit" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+            <p id="float-voice-interim-preview" class="hidden text-[11px] text-blue-700 bg-blue-50 rounded-lg px-2 py-1 italic"></p>
+        </div>
+    </div>
+    <!-- 7. Add / Edit Credit Card Modal -->
+    <div id="cc-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-fade-in">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="cc-modal-title" class="font-bold text-slate-900 text-lg">Add New Credit Card</h3>
+                <button onclick="closeModal('cc-modal')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveCreditCard(event)" class="p-5 space-y-4">
+                <input type="hidden" id="cc-edit-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Card Name</label>
+                    <input type="text" id="cc-name" required placeholder="e.g., HDFC Regalia, SBI SimplyCLICK" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Credit Limit (₹)</label>
+                        <input type="number" id="cc-limit" required min="1000" step="any" placeholder="100000" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Statement Day (1–28)</label>
+                        <input type="number" id="cc-stmt-day" required min="1" max="28" value="15" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Due Date Offset (Days)</label>
+                        <input type="number" id="cc-due-offset" min="10" max="35" value="20" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Reward Rate / Notes</label>
+                        <input type="text" id="cc-notes" placeholder="e.g., 2% cashback" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5">
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 bg-slate-50 rounded-xl px-3 py-2">
+                    <i class="fa-solid fa-calendar-check text-blue-600 mr-1"></i>Next statement & due date (+20 days by default) are computed automatically.
+                </p>
+                <button type="submit" id="cc-save-btn" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-700">Save Credit Card</button>
+        // Helper: Compute statement cycle, next statement date, due date (+20 days default), and days remaining
+        function computeBillingCycle(stmtDayInput, dueOffsetInput = 20) {
+            const stmtDay = Math.min(Math.max(Number(stmtDayInput) || 15, 1), 28);
+            const dueOffset = Math.min(Math.max(Number(dueOffsetInput) || 20, 1), 45);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const year = today.getFullYear();
+            const month = today.getMonth();
+
+            let latestStmtDate = new Date(year, month, stmtDay);
+            let nextStmtDate = new Date(year, month + 1, stmtDay);
+            if (today.getDate() < stmtDay) {
+                latestStmtDate = new Date(year, month - 1, stmtDay);
+                nextStmtDate = new Date(year, month, stmtDay);
+            }
+            latestStmtDate.setHours(23, 59, 59, 999);
+            nextStmtDate.setHours(0, 0, 0, 0);
+
+            const dueDate = new Date(latestStmtDate.getFullYear(), latestStmtDate.getMonth(), latestStmtDate.getDate() + dueOffset);
+            dueDate.setHours(0, 0, 0, 0);
+            const nextDueDate = new Date(nextStmtDate.getFullYear(), nextStmtDate.getMonth(), nextStmtDate.getDate() + dueOffset);
+            nextDueDate.setHours(0, 0, 0, 0);
+
+            const activeDueDate = dueDate >= new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7) ? dueDate : nextDueDate;
+            const daysLeft = Math.round((activeDueDate - today) / (1000 * 60 * 60 * 24));
+            const isOverdue = daysLeft < 0;
+
+            const fmt = (d) => d.toISOString().split('T')[0];
+            return {
+                stmtDay,
+                dueOffset,
+                latestStmtDate,
+                nextStmtDate,
+                dueDate: activeDueDate,
+                nextStmtStr: fmt(nextStmtDate),
+                dueDateStr: fmt(activeDueDate),
+                daysLeft,
+                isOverdue
+            };
+        }
+
+        // Helper: Calculate Credit Card Metrics (Outstanding, Billed, Unbilled, Paid, Due Date)
+        function getCardMetrics(card) {
+            const txs = appState.transactions.filter(t => t.accountId === card.id);
+            const cycle = computeBillingCycle(card.statementDate || card.statementDay || 15, card.dueOffset || 20);
+
+            let totalExpenses = 0, totalPayments = 0, billedExpenses = 0, unbilledExpenses = 0;
+            const billedTxs = [], unbilledTxs = [];
+
+            txs.forEach(tx => {
+                const amt = Number(tx.amount) || 0;
+                const txDate = new Date(tx.date);
+                if (tx.type === 'expense') {
+                    totalExpenses += amt;
+                    if (txDate <= cycle.latestStmtDate) {
+                        billedExpenses += amt;
+                        billedTxs.push(tx);
+                    } else {
+                        unbilledExpenses += amt;
+                        unbilledTxs.push(tx);
+                    }
+                } else if (tx.type === 'cc_payment') {
+                    totalPayments += amt;
+                }
+            });
+
+            const outstanding = Math.max(0, totalExpenses - totalPayments);
+            const available = Math.max(0, Number(card.limit) - outstanding);
+            const utilization = card.limit > 0 ? Math.round((outstanding / Number(card.limit)) * 100) : 0;
+            const statementDue = Math.max(0, billedExpenses - totalPayments);
+            const minDue = Math.round(statementDue * 0.05);
+
+            // Payment Status: PAID IN FULL, Partial, or Unpaid
+            let status = 'PAID IN FULL';
+            if (statementDue > 0 && totalPayments > 0) status = 'Partial';
+            else if (statementDue > 0) status = 'Unpaid';
+
+            const isOverdue = statementDue > 0 && cycle.isOverdue;
+
+            return {
+                outstanding, available, utilization,
+                billedExpenses, unbilledExpenses, statementDue, minDue,
+                totalPayments, status, billedTxs, unbilledTxs,
+                stmtDay: cycle.stmtDay,
+                dueOffset: cycle.dueOffset,
+                nextStmtStr: cycle.nextStmtStr,
+                dueDateStr: cycle.dueDateStr,
+                daysLeft: cycle.daysLeft,
+                isOverdue
+            };
+        }
+
+        // Helper: Build Due-Date Reminder Alerts HTML
+        function getDueDateRemindersHTML() {
+            const cards = appState.creditCards || [];
+            const alerts = [];
+            cards.forEach(cc => {
+                const m = getCardMetrics(cc);
+                if (m.statementDue > 0 && (m.isOverdue || m.daysLeft <= 7)) {
+                    alerts.push({ cc, m });
+                }
+            });
+            if (alerts.length === 0) return '';
+            const hasOverdue = alerts.some(a => a.m.isOverdue);
+            const items = alerts.map(({ cc, m }) => {
+                const dayText = m.isOverdue ? 'OVERDUE!' : (m.daysLeft === 0 ? 'Due Today!' : `Due in ${m.daysLeft} day${m.daysLeft === 1 ? '' : 's'}`);
+                return `<span class="inline-flex items-center gap-1.5 mr-3"><strong>${cc.name}</strong>: ${formatINR(m.statementDue)} (${dayText})</span>`;
+            }).join('');
+            return {
+                isOverdue: hasOverdue,
+                html: `<div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl ${hasOverdue ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center text-lg flex-shrink-0">
+                        <i class="fa-solid ${hasOverdue ? 'fa-circle-exclamation' : 'fa-bell'}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm ${hasOverdue ? 'text-rose-900' : 'text-amber-900'}">${hasOverdue ? 'Credit Card Overdue Alert!' : 'Upcoming Credit Card Bill Reminder'}</p>
+                        <p class="text-xs mt-1 ${hasOverdue ? 'text-rose-700' : 'text-amber-800'}">${items}</p>
+                    </div>
+                    <button onclick="switchTab('creditcards')" class="text-xs font-semibold px-3 py-1.5 rounded-lg ${hasOverdue ? 'bg-rose-600 text-white' : 'bg-amber-600 text-white'} whitespace-nowrap">View & Pay</button>
+                </div>`
+            };
+        }
+
+        let appState = {};
+        let incomeExpenseChartInstance = null;
+        let categoryChartInstance = null;
+        let selectedStatementCardId = null;
+        let activeStatementTab = 'billed';
+<!-- ... existing code ... -->
+        // LocalStorage Load & Save
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                appState = raw ? JSON.parse(raw) : getDefaultState();
+                if (!appState.creditCards) appState.creditCards = getDefaultState().creditCards;
+            } catch (e) {
+                appState = getDefaultState();
+            }
+        }
+<!-- ... existing code ... -->
+        // Navigation Switcher
+        function switchTab(tabName) {
+            const views = ['dashboard', 'ledger', 'accounts', 'creditcards', 'loans', 'chat'];
+            const titles = {
+                dashboard: 'Dashboard',
+                ledger: 'Daily Ledger',
+                accounts: 'Bank Accounts Manager',
+                creditcards: 'Credit Cards & Statements',
+                loans: 'Loans & Interest Tracker',
+                chat: 'Smart Chat Box'
+            };
+
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
+                document.getElementById(`nav-${v}`).classList.toggle('tab-active', v === tabName);
+            });
+            document.getElementById('page-title').textContent = titles[tabName];
+
+            if (tabName === 'dashboard') {
+                renderDashboard();
+            } else if (tabName === 'ledger') {
+                renderLedgerTable();
+            } else if (tabName === 'accounts') {
+                renderAccounts();
+            } else if (tabName === 'creditcards') {
+                renderCreditCards();
+            } else if (tabName === 'loans') {
+                renderLoans();
+                populateSimulatorDropdown();
+                calculateSimulation();
+            } else if (tabName === 'chat') {
+                renderChatMessages();
+            }
+        }
+<!-- ... existing code ... -->
+        function populateAccountDropdowns() {
+            const txEl = document.getElementById('tx-account');
+            if (txEl) {
+                const bankOpts = appState.accounts.map(a => `<option value="${a.id}">${a.name} (${a.type})</option>`).join('');
+                const ccOpts = (appState.creditCards || []).map(c => `<option value="${c.id}">${c.name} (Credit Card)</option>`).join('');
+                txEl.innerHTML = `<optgroup label="Bank Accounts & Cash">${bankOpts}</optgroup>` +
+                                 (ccOpts ? `<optgroup label="Credit Cards">${ccOpts}</optgroup>` : '');
+            }
+            ['transfer-from', 'transfer-to', 'pay-from-account'].forEach(selId => {
+                const el = document.getElementById(selId);
+                if (!el) return;
+                el.innerHTML = appState.accounts.map(a => `<option value="${a.id}">${a.name} (${a.type})</option>`).join('');
+            });
+        }
+
+        // Helper: Resolve Bank Account or Credit Card name
+        function getPaymentMethodName(id) {
+            const acc = appState.accounts.find(a => a.id === id);
+            if (acc) return acc.name;
+            const cc = (appState.creditCards || []).find(c => c.id === id);
+            if (cc) return `${cc.name} (CC)`;
+            return 'Unknown';
+        }
+
+        // Helper: Calculate Credit Card Metrics (Outstanding, Billed, Unbilled, Paid)
+        function getCardMetrics(card) {
+            const txs = appState.transactions.filter(t => t.accountId === card.id);
+            const today = new Date();
+            const stmtDay = Number(card.statementDay) || 15;
+            const latestStmtDate = new Date(today.getFullYear(), today.getMonth(), stmtDay);
+            if (today.getDate() < stmtDay) {
+                latestStmtDate.setMonth(latestStmtDate.getMonth() - 1);
+            }
+
+            let totalExpenses = 0, totalPayments = 0, billedExpenses = 0, unbilledExpenses = 0;
+            const billedTxs = [], unbilledTxs = [];
+
+            txs.forEach(tx => {
+                const amt = Number(tx.amount) || 0;
+                const txDate = new Date(tx.date);
+                if (tx.type === 'expense') {
+                    totalExpenses += amt;
+                    if (txDate <= latestStmtDate) {
+                        billedExpenses += amt;
+                        billedTxs.push(tx);
+                    } else {
+                        unbilledExpenses += amt;
+                        unbilledTxs.push(tx);
+                    }
+                } else if (tx.type === 'cc_payment') {
+                    totalPayments += amt;
+                }
+            });
+
+            const outstanding = Math.max(0, totalExpenses - totalPayments);
+            const available = Math.max(0, Number(card.limit) - outstanding);
+            const utilization = card.limit > 0 ? Math.round((outstanding / Number(card.limit)) * 100) : 0;
+            const statementDue = Math.max(0, billedExpenses - totalPayments);
+            const minDue = Math.round(statementDue * 0.05);
+
+            let status = 'Paid';
+            if (statementDue > 0 && totalPayments > 0) status = 'Partial';
+            else if (statementDue > 0) status = 'Unpaid';
+
+            return {
+                outstanding, available, utilization,
+                billedExpenses, unbilledExpenses, statementDue, minDue,
+                totalPayments, status, billedTxs, unbilledTxs, latestStmtDate
+            };
+        }
+
+        // Refresh All Active UI
+        function refreshAllViews() {
+            renderDashboard();
+            renderLedgerTable();
+            renderAccounts();
+            renderCreditCards();
+            renderLoans();
+            renderChatMessages();
+        }
+
+        // ================= 1. DASHBOARD RENDERING =================
+        function renderDashboard() {
+<!-- ... existing code ... -->
+            const totalBankBalance = appState.accounts.reduce((sum, acc) => sum + getAccountBalance(acc.id), 0);
+            const savingsRate = totalIncome > 0 ? Math.max(0, Math.round(((totalIncome - totalExpense) / totalIncome) * 100)) : 0;
+
+            // Credit Card Totals
+            let totalCCDue = 0, totalCCLimit = 0;
+            (appState.creditCards || []).forEach(cc => {
+                const m = getCardMetrics(cc);
+                totalCCDue += m.outstanding;
+                totalCCLimit += Number(cc.limit) || 0;
+            });
+            const overallCCUtil = totalCCLimit > 0 ? Math.round((totalCCDue / totalCCLimit) * 100) : 0;
+
+            document.getElementById('kpi-income').textContent = formatINR(totalIncome);
+            document.getElementById('kpi-expense').textContent = formatINR(totalExpense);
+            document.getElementById('kpi-savings').textContent = formatINR(totalSavings + totalRewards);
+            document.getElementById('kpi-rewards-sub').textContent = `Rewards: ${formatINR(totalRewards)}`;
+            document.getElementById('kpi-balance').textContent = formatINR(totalBankBalance);
+            document.getElementById('kpi-accounts-count').textContent = `${appState.accounts.length} active accounts`;
+            document.getElementById('kpi-cc-due').textContent = formatINR(totalCCDue);
+            document.getElementById('kpi-cc-util').textContent = `Utilization: ${overallCCUtil}%`;
+            document.getElementById('kpi-cc-util').className = `text-[11px] mt-1 font-medium ${overallCCUtil > 30 ? 'text-rose-600' : 'text-purple-600'}`;
+            document.getElementById('kpi-savings-rate').textContent = `${savingsRate}%`;
+            document.getElementById('kpi-savings-bar').style.width = `${Math.min(100, savingsRate)}%`;
+
+            // Automated Budget Alert Banner (>80% of income) or CC Utilization Alert (>30%)
+            const banner = document.getElementById('smart-alert-banner');
+            const iconBox = document.getElementById('smart-alert-icon');
+            const titleEl = document.getElementById('smart-alert-title');
+            const msgEl = document.getElementById('smart-alert-message');
+
+            const expenseRatio = totalIncome > 0 ? (totalExpense / totalIncome) * 100 : 0;
+            const dueReminder = getDueDateRemindersHTML();
+            if (dueReminder && dueReminder.isOverdue) {
+                banner.className = 'rounded-2xl p-4 md:p-5 border border-rose-200 bg-rose-50 text-rose-900 shadow-sm';
+                banner.innerHTML = dueReminder.html;
+            } else if (dueReminder) {
+                banner.className = 'rounded-2xl p-4 md:p-5 border border-amber-200 bg-amber-50 text-amber-900 shadow-sm';
+                banner.innerHTML = dueReminder.html;
+            } else if (expenseRatio >= 80) {
+                banner.className = 'rounded-2xl p-4 md:p-5 border border-rose-200 bg-rose-50 text-rose-900 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm';
+                iconBox.className = 'w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                titleEl.textContent = 'Budget Alert: Expenses have exceeded 80% of income!';
+                msgEl.textContent = `You have spent ${Math.round(expenseRatio)}% of your total income. Consider pausing non-essential expenses to protect your savings goal.`;
+            } else if (overallCCUtil > 30) {
+                banner.className = 'rounded-2xl p-4 md:p-5 border border-amber-200 bg-amber-50 text-amber-900 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm';
+                iconBox.className = 'w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconBox.innerHTML = '<i class="fa-solid fa-credit-card"></i>';
+                titleEl.textContent = `Credit Utilization Alert: ${overallCCUtil}% used!`;
+                msgEl.textContent = `Keeping your credit card utilization below 30% helps maintain a strong credit score. Consider making a partial payment.`;
+            } else {
+                const randomTip = PRO_TIPS[Math.floor(Math.random() * PRO_TIPS.length)];
+<!-- ... existing code ... -->
+            if (sorted.length === 0) {
+                recentBody.innerHTML = `<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">No transactions yet</td></tr>`;
+            } else {
+                recentBody.innerHTML = sorted.map(tx => {
+                    const acc = getPaymentMethodName(tx.accountId);
+                    const isPositive = tx.type === 'income' || tx.type === 'reward';
+                    return `
+<!-- ... existing code ... -->
+            const list = getFilteredTransactions().filter(tx => {
+                const matchType = typeFilter === 'all' || tx.type === typeFilter;
+                const matchCat = catFilter === 'all' || tx.category === catFilter;
+                const accName = getPaymentMethodName(tx.accountId);
+                const matchSearch = !search ||
+                    (tx.note && tx.note.toLowerCase().includes(search)) ||
+                    tx.category.toLowerCase().includes(search) ||
+                    accName.toLowerCase().includes(search);
+                return matchType && matchCat && matchSearch;
+            }).sort((a, b) => new Date(b.date) - new Date(a.date));
+<!-- ... existing code ... -->
+            const typeBadges = {
+                income: '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Income</span>',
+                expense: '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Expense</span>',
+                savings: '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Saving</span>',
+                reward: '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Reward</span>',
+                cc_payment: '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-700">CC Bill Paid</span>'
+            };
+
+            tbody.innerHTML = list.map(tx => {
+                const accName = getPaymentMethodName(tx.accountId);
+                const isPos = tx.type === 'income' || tx.type === 'reward';
+                return `
+<!-- ... existing code ... -->
+            showToast(`Transferred ${formatINR(amount)} from ${fromName} to ${toName}!`);
+            refreshAllViews();
+        }
+
+        // ================= 3.5. CREDIT CARDS & STATEMENTS LOGIC =================
+        function renderCreditCards() {
+            const grid = document.getElementById('credit-cards-grid');
+            const reminderBanner = document.getElementById('cc-reminder-banner');
+            if (!grid) return;
+
+            const dueReminder = getDueDateRemindersHTML();
+            if (reminderBanner) {
+                if (dueReminder) {
+                    reminderBanner.className = `rounded-2xl p-4 border shadow-sm ${dueReminder.isOverdue ? 'border-rose-200 bg-rose-50' : 'border-amber-200 bg-amber-50'}`;
+                    reminderBanner.innerHTML = dueReminder.html;
+                    reminderBanner.classList.remove('hidden');
+                } else {
+                    reminderBanner.classList.add('hidden');
+                }
+            }
+
+            const cards = appState.creditCards || [];
+            if (cards.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 bg-white rounded-2xl border border-slate-200 text-slate-400">No credit cards added yet.</div>`;
+                document.getElementById('cc-statement-panel').classList.add('hidden');
+                return;
+            }
+
+            const statusBadgeStyles = {
+                'PAID IN FULL': 'bg-emerald-100 text-emerald-700',
+                'Partial': 'bg-amber-100 text-amber-700',
+                'Unpaid': 'bg-rose-100 text-rose-700'
+            };
+
+            grid.innerHTML = cards.map(cc => {
+                const m = getCardMetrics(cc);
+                const isHighUtil = m.utilization > 30;
+                const dueLabel = m.status === 'PAID IN FULL'
+                    ? 'Settled • Next Stmt ' + m.nextStmtStr
+                    : (m.isOverdue ? `OVERDUE (${Math.abs(m.daysLeft)}d ago)` : (m.daysLeft === 0 ? 'Due Today!' : `Due in ${m.daysLeft}d (${m.dueDateStr})`));
+                return `
+                    <div class="bg-white rounded-2xl p-5 border ${selectedStatementCardId === cc.id ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200'} shadow-sm space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-800 to-indigo-900 text-white flex items-center justify-center text-lg shadow">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h4 class="font-bold text-slate-900 text-base">${cc.name}</h4>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusBadgeStyles[m.status]}">${m.status === 'PAID IN FULL' ? '✅ PAID IN FULL' : m.status}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500">Stmt Day: ${m.stmtDay}th (+${m.dueOffset}d) • <span class="${m.isOverdue ? 'text-rose-600 font-semibold' : ''}">${dueLabel}</span></p>
+                                    ${cc.lastPaidDate ? `<p class="text-[11px] text-emerald-600 font-medium">Last Paid: ${formatINR(cc.lastPaidAmount || 0)} on ${cc.lastPaidDate}</p>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openEditCCModal('${cc.id}')" class="text-slate-400 hover:text-blue-600 p-1.5" title="Edit Card Dates & Limit"><i class="fa-solid fa-pen-to-square text-sm"></i></button>
+                                <button onclick="deleteCreditCard('${cc.id}')" class="text-slate-400 hover:text-rose-600 p-1.5" title="Delete Card"><i class="fa-solid fa-trash text-sm"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-3">
+                            <div>
+                                <p class="text-[11px] text-slate-500">Credit Limit</p>
+                                <p class="font-bold text-slate-800 text-sm">${formatINR(cc.limit)}</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-500">Outstanding</p>
+                                <p class="font-bold text-rose-600 text-sm">${formatINR(m.outstanding)}</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-500">Available</p>
+                                <p class="font-bold text-emerald-600 text-sm">${formatINR(m.available)}</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-500">Credit Utilization</span>
+                                <span class="font-bold ${isHighUtil ? 'text-rose-600' : 'text-emerald-600'}">${m.utilization}% ${isHighUtil ? '(High!)' : ''}</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2">
+                                <div class="${isHighUtil ? 'bg-rose-500' : 'bg-emerald-500'} h-2 rounded-full transition-all duration-500" style="width: ${Math.min(100, m.utilization)}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                            <button onclick="openAddCCExpenseModal('${cc.id}')" class="flex-1 text-xs font-semibold py-2 px-3 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
+                                <i class="fa-solid fa-plus mr-1"></i> Add Expense
+                            </button>
+                            <button onclick="viewCardStatement('${cc.id}')" class="flex-1 text-xs font-semibold py-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+                                <i class="fa-solid fa-file-invoice-dollar mr-1"></i> Statement
+                            </button>
+                            <button onclick="openPayBillModal('${cc.id}')" class="flex-1 text-xs font-semibold py-2 px-3 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
+                                <i class="fa-solid fa-check mr-1"></i> Pay Bill
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (selectedStatementCardId && cards.some(c => c.id === selectedStatementCardId)) {
+                renderStatementPanel();
+            } else if (cards.length > 0) {
+                selectedStatementCardId = cards[0].id;
+                renderStatementPanel();
+            }
+        }
+
+        function openEditCCModal(id) {
+            const cc = (appState.creditCards || []).find(c => c.id === id);
+            if (!cc) return;
+            document.getElementById('cc-edit-id').value = cc.id;
+            document.getElementById('cc-modal-title').textContent = 'Edit Credit Card';
+            document.getElementById('cc-save-btn').textContent = 'Update Credit Card';
+            document.getElementById('cc-name').value = cc.name;
+            document.getElementById('cc-limit').value = cc.limit;
+            document.getElementById('cc-stmt-day').value = Math.min(Math.max(Number(cc.statementDate || cc.statementDay) || 15, 1), 28);
+            document.getElementById('cc-due-offset').value = cc.dueOffset || 20;
+            document.getElementById('cc-notes').value = cc.notes || '';
+            openModal('cc-modal');
+        }
+
+        function saveCreditCard(e) {
+            e.preventDefault();
+            const editId = document.getElementById('cc-edit-id').value;
+            const stmtDay = Math.min(Math.max(Number(document.getElementById('cc-stmt-day').value) || 15, 1), 28);
+            const dueOffset = Math.min(Math.max(Number(document.getElementById('cc-due-offset').value) || 20, 1), 45);
+            const cardData = {
+                name: document.getElementById('cc-name').value.trim(),
+                limit: Number(document.getElementById('cc-limit').value) || 0,
+                statementDate: stmtDay,
+                statementDay: stmtDay,
+                dueOffset,
+                notes: document.getElementById('cc-notes').value.trim()
+            };
+            if (!appState.creditCards) appState.creditCards = [];
+
+            if (editId) {
+                const idx = appState.creditCards.findIndex(c => c.id === editId);
+                if (idx !== -1) {
+                    appState.creditCards[idx] = { ...appState.creditCards[idx], ...cardData };
+                    showToast(`Credit Card "${cardData.name}" updated!`);
+                }
+            } else {
+                const newCC = { id: 'cc_' + Date.now(), ...cardData };
+                appState.creditCards.push(newCC);
+                selectedStatementCardId = newCC.id;
+                showToast(`Credit Card "${newCC.name}" added!`);
+            }
+
+            document.getElementById('cc-edit-id').value = '';
+            document.getElementById('cc-modal-title').textContent = 'Add New Credit Card';
+            document.getElementById('cc-save-btn').textContent = 'Save Credit Card';
+            saveState();
+            closeModal('cc-modal');
+            e.target.reset();
+            refreshAllViews();
+        }
+
+        function deleteCreditCard(id) {
+            appState.creditCards = (appState.creditCards || []).filter(c => c.id !== id);
+            if (selectedStatementCardId === id) selectedStatementCardId = null;
+            saveState();
+            showToast('Credit card removed.', 'warning');
+            refreshAllViews();
+        }
+
+        function openAddCCExpenseModal(ccId) {
+            openAddTransactionModal();
+            document.getElementById('tx-type').value = 'expense';
+            document.getElementById('tx-account').value = ccId;
+        }
+
+        function viewCardStatement(ccId) {
+            selectedStatementCardId = ccId;
+            renderCreditCards();
+            document.getElementById('cc-statement-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function switchStatementTab(tab) {
+            activeStatementTab = tab;
+            const billedBtn = document.getElementById('stmt-tab-billed');
+            const unbilledBtn = document.getElementById('stmt-tab-unbilled');
+            if (tab === 'billed') {
+                billedBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition-colors';
+                unbilledBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors';
+            } else {
+                unbilledBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition-colors';
+                billedBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors';
+            }
+            renderStatementPanel();
+        }
+
+        function renderStatementPanel() {
+            const panel = document.getElementById('cc-statement-panel');
+            const cc = (appState.creditCards || []).find(c => c.id === selectedStatementCardId);
+            if (!cc) { panel.classList.add('hidden'); return; }
+            panel.classList.remove('hidden');
+
+            const m = getCardMetrics(cc);
+            document.getElementById('stmt-card-title').textContent = `${cc.name} — Statement & Bill`;
+            document.getElementById('stmt-cycle-info').textContent = `Statement Day: ${m.stmtDay}th | Next Stmt: ${m.nextStmtStr} | Due Date: ${m.dueDateStr} | ${cc.notes || ''}`;
+            document.getElementById('stmt-total-due').textContent = formatINR(m.statementDue);
+            document.getElementById('stmt-min-due').textContent = formatINR(m.minDue);
+            document.getElementById('stmt-unbilled-total').textContent = formatINR(m.unbilledExpenses);
+
+            const statusColors = {
+                'PAID IN FULL': 'bg-emerald-100 text-emerald-700',
+                'Partial': 'bg-amber-100 text-amber-700',
+                'Unpaid': 'bg-rose-100 text-rose-700'
+            };
+            document.getElementById('stmt-status-badge').innerHTML = `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${statusColors[m.status]}">${m.status === 'PAID IN FULL' ? '✅ PAID IN FULL' : m.status}</span>`;
+
+            const list = activeStatementTab === 'billed' ? m.billedTxs : m.unbilledTxs;
+            const tbody = document.getElementById('stmt-table-body');
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">No ${activeStatementTab} transactions found for this card.</td></tr>`;
+            } else {
+                tbody.innerHTML = list.sort((a, b) => new Date(b.date) - new Date(a.date)).map(tx => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-5 py-3 text-slate-600">${tx.date}</td>
+                        <td class="px-5 py-3 font-medium text-slate-700">${tx.category}</td>
+                        <td class="px-5 py-3 text-slate-600">${tx.note || '-'}</td>
+                        <td class="px-5 py-3 text-right font-bold text-rose-600">${formatINR(tx.amount)}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function openPayBillModal(ccId) {
+            const cc = (appState.creditCards || []).find(c => c.id === ccId);
+            if (!cc) return;
+            populateAccountDropdowns();
+            const m = getCardMetrics(cc);
+            document.getElementById('pay-cc-id').value = cc.id;
+            document.getElementById('pay-cc-name').textContent = cc.name;
+            document.getElementById('pay-cc-outstanding').textContent = formatINR(m.outstanding);
+            document.getElementById('pay-amount').value = m.outstanding > 0 ? m.outstanding : '';
+            openModal('pay-bill-modal');
+        }
+
+        function setPayAmountMode(mode) {
+            const ccId = document.getElementById('pay-cc-id').value;
+            const cc = (appState.creditCards || []).find(c => c.id === ccId);
+            if (!cc) return;
+            const m = getCardMetrics(cc);
+            const input = document.getElementById('pay-amount');
+            if (mode === 'full') input.value = m.outstanding;
+            else if (mode === 'min') input.value = m.minDue > 0 ? m.minDue : Math.round(m.outstanding * 0.05);
+            else input.focus();
+        }
+
+        function handlePayCCBill(e) {
+            e.preventDefault();
+            const ccId = document.getElementById('pay-cc-id').value;
+            const fromAccId = document.getElementById('pay-from-account').value;
+            const amount = Number(document.getElementById('pay-amount').value);
+            const cc = (appState.creditCards || []).find(c => c.id === ccId);
+            const bank = appState.accounts.find(a => a.id === fromAccId);
+            if (!cc || !bank || amount <= 0) return;
+
+            const today = new Date().toISOString().split('T')[0];
+            // Deduct from Bank Account & log in Daily Ledger
+            appState.transactions.push({
+                id: 'tx_' + Date.now() + '_bank',
+                date: today, type: 'expense', amount, category: 'Credit Card Bill',
+                accountId: bank.id, note: `Bill payment for ${cc.name}`
+            });
+            // Credit back to Credit Card
+            appState.transactions.push({
+                id: 'tx_' + Date.now() + '_cc',
+                date: today, type: 'cc_payment', amount, category: 'Credit Card Bill',
+                accountId: cc.id, note: `Paid via ${bank.name}`
+            });
+            // Store last paid metadata on the card
+            cc.lastPaidDate = today;
+            cc.lastPaidAmount = amount;
+
+            saveState();
+            closeModal('pay-bill-modal');
+            const mAfter = getCardMetrics(cc);
+            showToast(mAfter.status === 'PAID IN FULL'
+                ? `${cc.name} is now PAID IN FULL (${formatINR(amount)} paid from ${bank.name})!`
+                : `Paid ${formatINR(amount)} towards ${cc.name} from ${bank.name}!`);
+            refreshAllViews();
+        }
+            // 1. Credit Card Bill / Payment Status Query (English + বাংলা + Banglish)
+            const isCCWord = lower.includes('credit card') || lower.includes('credit') || lower.includes('ক্রেডিট কার্ড') || lower.includes('কার্ডের') || lower.includes('কার্ডে') || lower.includes('card') || lower.includes('cc');
+            const isPayStatusQuery = lower.includes('bill') || lower.includes('due') || lower.includes('statement') || lower.includes('paid') || lower.includes('pay') || lower.includes('full payment') || lower.includes('বিল') || lower.includes('বাকি') || lower.includes('পেমেন্ট') || lower.includes('কত') || lower.includes('koto') || lower.includes('baki') || lower.includes('ache');
+            if ((isCCWord && isPayStatusQuery) || lower.includes('full payment done') || lower.includes('what is my due') || lower.includes('any cc due')) {
+                const cards = appState.creditCards || [];
+                if (cards.length === 0) {
+                    reply = isBn
+                        ? 'আপনার কোনো ক্রেডিট কার্ড যুক্ত করা নেই। **Credit Cards** ট্যাবে গিয়ে কার্ড যোগ করুন।'
+                        : 'You have no credit cards added yet. Go to the **Credit Cards** tab to add one.';
+                } else {
+                    const matchedCard = cards.find(c => lower.includes(c.name.toLowerCase()) || lower.includes(c.name.split(' ')[0].toLowerCase()));
+                    const targetCards = matchedCard ? [matchedCard] : cards;
+                    const lines = targetCards.map(c => {
+                        const m = getCardMetrics(c);
+                        if (m.status === 'PAID IN FULL') {
+                            const lastInfo = c.lastPaidDate ? (isBn ? ` (সর্বশেষ পেমেন্ট: ${formatINR(c.lastPaidAmount || 0)}, তারিখ: ${c.lastPaidDate})` : ` (Last paid: ${formatINR(c.lastPaidAmount || 0)} on ${c.lastPaidDate})`) : '';
+                            return isBn
+                                ? `• **${c.name}**: ✅ **PAID IN FULL**${lastInfo}`
+                                : `• **${c.name}**: ✅ **PAID IN FULL**${lastInfo}`;
+                        }
+                        const dueTiming = m.isOverdue
+                            ? (isBn ? `মেয়াদ উত্তীর্ণ (${Math.abs(m.daysLeft)} দিন আগে)` : `OVERDUE (${Math.abs(m.daysLeft)}d ago)`)
+                            : (isBn ? `${m.daysLeft} দিন বাকি (ডিউ: ${m.dueDateStr})` : `${m.daysLeft} day${m.daysLeft === 1 ? '' : 's'} left (Due: ${m.dueDateStr})`);
+                        return isBn
+                            ? `• **${c.name}** [${m.status}]: বাকি **${formatINR(m.statementDue)}** | ${dueTiming}`
+                            : `• **${c.name}** [${m.status}]: Due **${formatINR(m.statementDue)}** | ${dueTiming}`;
+                    }).join('\n');
+                    reply = isBn ? `আপনার ক্রেডিট কার্ড পেমেন্ট স্ট্যাটাস:\n\n${lines}` : `Here is your credit card payment status:\n\n${lines}`;
+                }
+            }
+        // ================= 5.5. VOICE CHAT (STT & TTS) =================
+        let voiceLang = 'en-IN';
+        let ttsEnabled = false;
+        let recognition = null;
+        let isListening = false;
+        let activeVoiceTarget = 'main';
+
+        function setVoiceLang(lang) {
+            voiceLang = lang;
+            ['en', 'bn'].forEach(code => {
+                const isActive = lang === `${code}-IN`;
+                const cls = isActive ? 'px-2.5 py-1 rounded-full font-semibold bg-blue-600 text-white transition-colors' : 'px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors';
+                const fCls = isActive ? 'px-2 py-0.5 rounded-full font-semibold bg-blue-600 text-white' : 'px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-600';
+                const mainBtn = document.getElementById(`voice-lang-${code}`);
+                const floatBtn = document.getElementById(`float-voice-lang-${code}`);
+                if (mainBtn) mainBtn.className = cls;
+                if (floatBtn) floatBtn.className = fCls;
+            });
+            showToast(`Voice language set to ${lang === 'bn-IN' ? 'Bengali (bn-IN)' : 'English (en-IN)'}`);
+        }
+
+        function toggleTTS() {
+            ttsEnabled = !ttsEnabled;
+            const mainBtn = document.getElementById('tts-toggle-btn');
+            const floatBtn = document.getElementById('float-tts-btn');
+            if (mainBtn) {
+                mainBtn.innerHTML = ttsEnabled ? '<i class="fa-solid fa-volume-high text-blue-600"></i> <span>Read Aloud: On</span>' : '<i class="fa-solid fa-volume-xmark"></i> <span>Read Aloud: Off</span>';
+                mainBtn.className = ttsEnabled
+                    ? 'px-2.5 py-1 rounded-full font-semibold bg-blue-50 text-blue-700 border border-blue-200 transition-colors flex items-center gap-1.5'
+                    : 'px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors flex items-center gap-1.5';
+            }
+            if (floatBtn) {
+                floatBtn.innerHTML = ttsEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+            }
+            if (!ttsEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function speakText(text) {
+            if (!ttsEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const clean = text.replace(/\*\*/g, '').replace(/[•✅]/g, '');
+            const utterance = new SpeechSynthesisUtterance(clean);
+            utterance.lang = /[\u0980-\u09FF]/.test(clean) ? 'bn-IN' : voiceLang;
+            utterance.rate = 1;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function setListeningUI(active) {
+            isListening = active;
+            const mainMic = document.getElementById('main-mic-btn');
+            const floatMic = document.getElementById('floating-mic-btn');
+            const mainStatus = document.getElementById('voice-status-text');
+            const floatStatus = document.getElementById('float-voice-status');
+            [mainMic, floatMic].forEach(btn => {
+                if (!btn) return;
+                btn.classList.toggle('bg-rose-600', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('animate-pulse', active);
+                btn.classList.toggle('bg-slate-100', !active);
+                btn.classList.toggle('text-slate-700', !active);
+            });
+            if (mainStatus) mainStatus.classList.toggle('hidden', !active);
+            if (floatStatus) floatStatus.classList.toggle('hidden', !active);
+            if (!active) {
+                const mainInterim = document.getElementById('voice-interim-preview');
+                const floatInterim = document.getElementById('float-voice-interim-preview');
+                if (mainInterim) mainInterim.classList.add('hidden');
+                if (floatInterim) floatInterim.classList.add('hidden');
+            }
+        }
+
+        function toggleVoiceInput(target) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const notice = document.getElementById('voice-unsupported-notice');
+            const fallbackMsg = document.getElementById('voice-fallback-msg');
+            if (!SpeechRecognition) {
+                if (fallbackMsg) fallbackMsg.textContent = 'Voice input is not supported in this browser. Please use Chrome, Edge, or Safari, or type your message.';
+                if (notice) notice.classList.remove('hidden');
+                showToast('Voice input is not supported in this browser.', 'warning');
+                return;
+            }
+            if (notice) notice.classList.add('hidden');
+            activeVoiceTarget = target;
+
+            if (isListening && recognition) {
+                recognition.stop();
+                setListeningUI(false);
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = voiceLang;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            const interimEl = document.getElementById(target === 'floating' ? 'float-voice-interim-preview' : 'voice-interim-preview');
+
+            recognition.onstart = () => setListeningUI(true);
+            recognition.onend = () => setListeningUI(false);
+            recognition.onerror = (event) => {
+                setListeningUI(false);
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    if (fallbackMsg) fallbackMsg.textContent = 'Microphone permission was denied. Please allow mic access in browser settings or type your message.';
+                    if (notice) notice.classList.remove('hidden');
+                }
+                showToast('Could not capture voice. Please try again.', 'warning');
+            };
+            recognition.onresult = (event) => {
+                let interimTranscript = '';
+                let finalTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const text = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) finalTranscript += text;
+                    else interimTranscript += text;
+                }
+                if (interimTranscript && interimEl) {
+                    interimEl.textContent = `Listening: "${interimTranscript}"`;
+                    interimEl.classList.remove('hidden');
+                }
+                if (finalTranscript) {
+                    if (interimEl) interimEl.classList.add('hidden');
+                    const inputEl = document.getElementById(`${activeVoiceTarget}-chat-input`);
+                    const autoSendEl = document.getElementById(activeVoiceTarget === 'floating' ? 'float-voice-auto-send' : 'voice-auto-send');
+                    if (inputEl) {
+                        inputEl.value = finalTranscript.trim();
+                        if (!autoSendEl || autoSendEl.checked) {
+                            handleChatSubmit(new Event('submit'), activeVoiceTarget);
+                        } else {
+                            inputEl.focus();
+                        }
+                    }
+                }
+            };
+            recognition.start();
+        }
+                }
+                if (!targetCC) {
+                    reply = isBn ? 'প্রথমে **Credit Cards** ট্যাবে একটি কার্ড যোগ করুন।' : 'Please add a card in the **Credit Cards** tab first.';
+                } else {
+                    let category = 'Shopping';
+                    if (lower.includes('dining') || lower.includes('food') || lower.includes('restaurant') || lower.includes('খাবার') || lower.includes('ডাইনিং')) category = 'Dining';
+                    else if (lower.includes('grocer') || lower.includes('বাজার')) category = 'Groceries';
+                    else if (lower.includes('fuel') || lower.includes('transport') || lower.includes('পেট্রোল')) category = 'Transport';
+                    else if (lower.includes('bill') || lower.includes('বিল')) category = 'Utilities & Bills';
+
+                    appState.transactions.push({
+                        id: 'tx_' + Date.now(), date: today, type: 'expense', amount, category,
+                        accountId: targetCC.id, note: userText
+                    });
+                    saveState();
+                    refreshAllViews();
+                    reply = isBn
+                        ? `✅ হিসাব সেভ হয়েছে! আপনার **${targetCC.name}** ক্রেডিট কার্ডে **${formatINR(amount)}** (${category}) খরচ হিসেবে যুক্ত হয়েছে।`
+                        : `✅ Logged! **${formatINR(amount)}** (${category}) charged to your **${targetCC.name}** credit card.`;
+                }
+            }
+            // 3. Loan Interest Rate Query (English + Bengali + Banglish)
+            else if ((lower.includes('loan') || lower.includes('লোন') || lower.includes('ঋণ') || lower.includes('interest') || lower.includes('সুদ') || lower.includes('sud')) && (lower.includes('%') || lower.includes('increase') || lower.includes('decrease') || lower.includes('rate') || lower.includes('বাড়লে') || lower.includes('কমলে') || lower.includes('barle') || lower.includes('komle') || lower.includes('হলে'))) {
+<!-- ... existing code ... -->
+        // ================= 6. CSV EXPORT & RESET =================
+        function exportToCSV() {
+            const headers = ['Date', 'Type', 'Category', 'Account / Card', 'Amount (INR)', 'Note'];
+            const rows = appState.transactions.map(tx => {
+                const accName = getPaymentMethodName(tx.accountId);
+                return [tx.date, tx.type, tx.category, accName, tx.amount, `"${(tx.note || '').replace(/"/g, '""')}"`].join(',');
+            });
+<!-- ... existing code ... -->
+```
